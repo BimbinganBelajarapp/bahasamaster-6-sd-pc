@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=3.0, user-scalable=yes, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>BahasaMaster 6 SD v4.3 — Edisi TKA 2026</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1 class="app-title">BahasaMaster 6 SD <span class="app-ver-tag">v4.3</span></h1>
+      <div class="app-subtitle">TKA Bahasa Indonesia • BSKAP 47/H/AN/2025</div>
+    </div>
+    <div class="header-badge" id="headerLicenseBadge">Memeriksa...</div>
+  </header>
+
+  <main class="main-container">
+    <!-- BERANDA -->
+    <section id="view-home" class="view active">
+      <!-- KARTU MODE DEMO (HANYA TAMPIL SEBELUM AKTIVASI) -->
+      <div class="demo-hero-card" id="demoHeroCard" style="display:none;">
+        <span class="demo-badge">🎁 Mode Coba Gratis</span>
+        <h2 class="demo-hero-title">Coba Gratis 10 Soal TKA Literasi Pilihan!</h2>
+        <p class="demo-hero-desc" id="demoHeroDesc">Rasakan langsung latihan 10 soal kurasi (Teks, Infografis, Puisi, PG, MCMA &amp; Kategori + Pembahasan Lengkap) sebanyak 1× kesempatan sebelum aktivasi penuh.</p>
+        <button type="button" class="btn demo-btn-start" id="btnStartDemo">🚀 Mulai Coba Gratis 10 Soal</button>
+        <button type="button" class="btn demo-btn-sub" id="btnDemoActivateNow">🔐 Aktivasi Lisensi Penuh Sekarang</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="statTotalQ">0</div>
+          <div class="stat-lbl">Soal Dikerjakan</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statAvg">0</div>
+          <div class="stat-lbl">Rata-Rata Nilai</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statMistakes" style="color:var(--danger);">0</div>
+          <div class="stat-lbl">Buku Kesalahan</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">⚡ Mode Latihan Cepat</h2>
+        <div class="quick-grid">
+          <button class="quick-btn indigo demo-lockable" id="btnQuickTryout">
+            <div>
+              <strong>Tryout CBT TKA Resmi (30 Soal • 75 Menit)</strong>
+              <span>Soal Grup + PG + MCMA + Kategori (S/TS) + Ragu-Ragu</span>
+            </div>
+            <span class="arrow">→</span>
+          </button>
+          <button class="quick-btn teal demo-lockable" id="btnQuick10">
+            <div>
+              <strong>Latihan Fokus TKA Literasi (10 Soal)</strong>
+              <span>Campuran 3 Kompetensi + kunci &amp; pembahasan bukti teks</span>
+            </div>
+            <span class="arrow">→</span>
+          </button>
+          <button class="quick-btn blue demo-lockable" id="btnQuickInfinite">
+            <div>
+              <strong>Latihan Tak Terbatas (Endless Drill)</strong>
+              <span>Soal dibuat otomatis tanpa habis • PG, MCMA &amp; Kategori</span>
+            </div>
+            <span class="arrow">∞</span>
+          </button>
+          <button class="quick-btn amber demo-lockable" id="btnQuickRemedial" style="display:none;">
+            <div>
+              <strong>Remedial Buku Kesalahan (<span id="remedialCountBadge">0</span> Soal)</strong>
+              <span>Latih ulang soal yang sebelumnya dijawab salah</span>
+            </div>
+            <span class="arrow">↻</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">📚 Matriks Kompetensi TKA Bahasa Indonesia</h2>
+        <div id="homeTopicList"></div>
+      </div>
+
+      <div class="card reminder-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <div style="font-weight:800;font-size:14.2px;color:#115e59;">⏰ Pengingat Belajar Harian <span class="reminder-status-pill" id="homeReminderBadge">Nonaktif</span></div>
+            <div style="font-size:12px;color:#334155;margin-top:3px;" id="homeReminderSub">Alarm belajar 100% offline • Atur jam latihan &amp; efek sentuhan</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnOpenReminder" style="flex-shrink:0;">Atur ›</button>
+        </div>
+      </div>
+
+      <div class="card" style="background:linear-gradient(135deg,#f0fdf4,#ecfeff);border-color:#86efac;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <div style="font-weight:800;font-size:14.5px;color:#166534;">🤝 Program Afiliator (Komisi 25–30%)</div>
+            <div style="font-size:12px;color:#15803d;margin-top:3px;">Ajak teman/wali murid belajar, dapatkan komisi Rp5rb–Rp40rb tiap aktivasi &amp; perpanjangan!</div>
+          </div>
+          <button type="button" class="btn btn-success btn-sm" id="btnOpenAffiliate" style="flex-shrink:0;">Daftar ›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETUP LATIHAN -->
+    <section id="view-setup" class="view">
+      <div class="card">
+        <h2 class="card-title">🎯 Atur Sesi Latihan Literasi</h2>
+
+        <div class="form-group">
+          <label class="form-label">1. Pilih Kompetensi TKA</label>
+          <div class="chip-group" id="chipTopic"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">2. Bentuk Soal TKA</label>
+          <div class="chip-group" id="chipType">
+            <button class="chip" data-val="all">Semua Bentuk</button>
+            <button class="chip" data-val="pg">Pilihan Ganda</button>
+            <button class="chip" data-val="mcma">PGK MCMA</button>
+            <button class="chip" data-val="category">PGK Kategori (S/TS)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">3. Mode &amp; Jumlah Soal</label>
+          <div class="chip-group" id="chipMode">
+            <button class="chip" data-val="session">Sesi Terukur</button>
+            <button class="chip" data-val="tryout">Tryout CBT (30 / 75m)</button>
+            <button class="chip" data-val="infinite">Tak Terbatas (∞)</button>
+          </div>
+        </div>
+
+        <div class="form-group" id="countGroup">
+          <div class="chip-group" id="chipCount">
+            <button class="chip" data-val="10">10 Soal</button>
+            <button class="chip" data-val="20">20 Soal</button>
+            <button class="chip" data-val="30">30 Soal</button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="btnStartQuiz" style="margin-top:6px;">Mulai Latihan Sekarang 🚀</button>
+      </div>
+    </section>
+
+    <!-- QUIZ RUNNER (CBT) -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-topbar">
+        <button class="btn btn-outline btn-sm" id="btnExitQuiz">✕</button>
+        <button class="btn btn-outline btn-sm" id="btnOpenNav" style="font-weight:800;">
+          <span id="quizCounter">Soal 1 / 10</span> ▾
+        </button>
+        <span class="pill timer" id="quizTimer">⏱ 00:00</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="quizProgressFill"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <span class="pill" id="quizLevelBadge">Kompetensi</span>
+            <span class="pill type-badge" id="quizTypeBadge">Pilihan Ganda</span>
+            <span class="pill secure-pill" id="quizSecureBadge" style="display:none;">🛡️ Anti-SS</span>
+          </div>
+          <button class="btn btn-warning btn-sm" id="btnFlagRagu">🚩 Ragu-Ragu</button>
+        </div>
+
+        <div class="group-banner" id="quizGroupBanner" style="display:none;"></div>
+        <div id="quizVisualBox"></div>
+        <div class="question-text" id="quizQuestionText">Memuat soal...</div>
+        <div class="type-hint" id="quizTypeHint"></div>
+        <div id="quizAnswerArea"></div>
+      </div>
+
+      <div class="quiz-nav">
+        <button class="btn btn-outline" id="btnPrevQ">← Sebelumnya</button>
+        <button class="btn btn-primary" id="btnNextQ">Selanjutnya →</button>
+      </div>
+
+      <button class="btn btn-success" id="btnFinishNow" style="margin-top:10px;">✓ Selesai &amp; Lihat Nilai + Kunci Jawaban</button>
+    </section>
+
+    <!-- HASIL & KUNCI JAWABAN -->
+    <section id="view-result" class="view">
+      <div class="demo-result-cta" id="demoResultBanner" style="display:none;">
+        <h3>🎉 Sesi Coba Gratis 10 Soal Selesai!</h3>
+        <p>Silakan pelajari Nilai, Kunci Jawaban, dan Pembahasan di bawah ini. Aktifkan lisensi untuk membuka <strong>ratusan teks &amp; soal anti-ulang, Tryout CBT 75 menit, Rangkuman Materi &amp; Buku Kesalahan</strong>!</p>
+        <button type="button" class="btn btn-primary" id="btnResultActivateNow">🔓 Aktivasi Lisensi Penuh Sekarang</button>
+      </div>
+
+      <div class="score-hero">
+        <div class="score-circle">
+          <div class="score-num" id="resScore">0</div>
+          <div class="score-max">dari 100</div>
+        </div>
+        <div class="score-grade" id="resGrade">Hasil Latihan</div>
+        <div class="score-sub" id="resSummary">Benar: 0 • Salah: 0</div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">📊 Analisis Penguasaan Kompetensi</h2>
+        <div id="resTopicBreakdown"></div>
+        <div class="report-action-grid">
+          <button type="button" class="btn btn-save-report btn-sm" style="width:100%;" id="btnSaveReportPng">💾 Simpan Rapor PNG</button>
+          <button type="button" class="btn btn-share-report btn-sm" style="width:100%;" id="btnShareReportPng">📤 Bagikan Rapor</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px;">
+          <button class="btn btn-primary btn-sm" style="width:100%;" id="btnRetrySame">Latihan Lagi ↻</button>
+          <button class="btn btn-outline btn-sm" style="width:100%;" id="btnBackHome">Ke Beranda</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">🔑 Kunci Jawaban &amp; Pembahasan Lengkap</h2>
+        <div class="chip-group" id="reviewFilterChips" style="margin-bottom:13px;">
+          <button class="chip active" data-filter="all">Semua Soal</button>
+          <button class="chip" data-filter="wrong">Salah / Kosong</button>
+          <button class="chip" data-filter="correct">Benar Saja</button>
+        </div>
+        <div id="resReviewList"></div>
+      </div>
+    </section>
+
+    <!-- MATERI & TRIK TKA -->
+    <section id="view-materi" class="view">
+      <div class="seg-tabs">
+        <button class="seg-btn active" id="tabMateriBtn">📖 Rangkuman Kisi-Kisi</button>
+        <button class="seg-btn" id="tabTrikBtn">💡 Trik &amp; 5 Jebakan</button>
+      </div>
+      <div id="materiPanel">
+        <div id="materiList"></div>
+      </div>
+      <div id="trikPanel" style="display:none;">
+        <div id="trikContent"></div>
+      </div>
+    </section>
+
+    <!-- EVALUASI: BUKU KESALAHAN & RIWAYAT -->
+    <section id="view-eval" class="view">
+      <div class="seg-tabs">
+        <button class="seg-btn active" id="tabMistakeBtn">📕 Buku Kesalahan</button>
+        <button class="seg-btn" id="tabHistoryBtn">🏆 Riwayat Nilai</button>
+      </div>
+
+      <div id="mistakePanel">
+        <div class="card" style="background:#fff7ed;border-color:#fed7aa;">
+          <div style="font-weight:800;font-size:14.5px;color:#9a3412;">📕 Buku Kesalahan Otomatis</div>
+          <div style="font-size:12.5px;color:#7c2d12;margin:4px 0 10px;">Setiap soal yang dijawab salah otomatis disimpan di sini agar anak bisa remedial khusus.</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary btn-sm" id="btnStartRemedial">Latih Ulang Soal Salah ↻</button>
+            <button class="btn btn-outline btn-sm" id="btnClearMistakes">Kosongkan</button>
+          </div>
+        </div>
+        <div id="mistakeList"></div>
+      </div>
+
+      <div id="historyPanel" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+          <h2 style="margin:0;font-size:16px;">📈 Riwayat Nilai</h2>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-primary btn-sm" id="btnExportHistoryCsv">💾 Export CSV</button>
+            <button class="btn btn-outline btn-sm" id="btnClearHistory">Hapus</button>
+          </div>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CBT QUESTION NAVIGATOR MODAL -->
+  <div class="modal-backdrop" id="navModal">
+    <div class="modal-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:15.5px;">Panel Nomor Soal CBT</strong>
+        <button class="btn btn-outline btn-sm" id="btnCloseNav">Tutup ✕</button>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;margin-top:8px;color:var(--text-muted);">
+        <span>🟩 Dijawab</span>
+        <span>🟨 Ragu-Ragu</span>
+        <span>⬜ Kosong</span>
+      </div>
+      <div class="num-grid" id="navNumGrid"></div>
+      <div style="font-size:12px;color:var(--text-muted);background:var(--bg);padding:9px 11px;border-radius:10px;">
+        <strong>Tips Literasi:</strong> Baca pertanyaan dulu sebelum membaca teks agar cepat menemukan bukti jawaban!
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP AKTIVASI LISENSI (LOCK SCREEN) -->
+  <div class="license-backdrop" id="licenseModal">
+    <div class="license-card">
+      <div class="license-icon">🔐</div>
+      <h2 class="license-title">Aktivasi BahasaMaster 6 SD</h2>
+      <p class="license-desc">Akses penuh 100% offline tanpa iklan. Pilih paket langganan lalu klik tombol WhatsApp di bawah.</p>
+
+      <div class="lic-status-box" id="licStatusMsg" style="display:none;"></div>
+
+      <div class="lic-section-lbl">1. Pilih Paket Langganan</div>
+      <div class="lic-plan-grid" id="licPlanGrid"></div>
+
+      <div class="lic-device-box">
+        <div class="lic-device-lbl">2. ID Perangkat Anda</div>
+        <div class="lic-device-row">
+          <code id="licDeviceId">BI6-XXXX-XXXX</code>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCopyDeviceId">Salin ID</button>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:10px;text-align:left;">
+        <label class="form-label" for="licRefInput" style="font-size:11.5px;">Kode Referral (Isi untuk Harga Diskon s/d Rp50rb)</label>
+        <input type="text" id="licRefInput" class="lic-input" style="font-size:13.5px;padding:9px 12px;" placeholder="Kosongkan jika tidak ada" autocomplete="off" autocapitalize="characters" />
+        <div id="licRefLockedHint" style="display:none;font-size:11px;color:#15803d;font-weight:700;margin-top:4px;"></div>
+      </div>
+
+      <button type="button" class="btn btn-wa" id="btnWaActivate">
+        <span>💬</span> <span id="btnWaActivateLabel">Aktivasi 1 Bulan (Rp25.000) via WhatsApp</span>
+      </button>
+
+      <div class="lic-divider"><span>Sudah transfer &amp; dapat Aktivasi ID?</span></div>
+
+      <div class="form-group" style="margin-bottom:10px;text-align:left;">
+        <label class="form-label" for="licKeyInput">3. Masukkan Aktivasi ID</label>
+        <input type="text" id="licKeyInput" class="lic-input" placeholder="Contoh: 270112-ABCD-EFGH" autocomplete="off" autocapitalize="characters" />
+      </div>
+
+      <div class="lic-error" id="licErrorMsg" style="display:none;"></div>
+
+      <button type="button" class="btn btn-primary" id="btnSubmitLicense">Aktifkan Lisensi ✓</button>
+      <button type="button" class="btn lic-close-demo-btn" id="btnCloseLicDemo" style="display:none;">← Kembali ke Coba Gratis 10 Soal</button>
+    </div>
+  </div>
+
+  <!-- MODAL PROGRAM AFILIATOR -->
+  <div class="modal-backdrop" id="affiliateModal">
+    <div class="modal-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong style="font-size:16px;color:#166534;">🤝 Program Afiliator BahasaMaster 6 SD</strong>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseAffiliate">Tutup ✕</button>
+      </div>
+      <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px 12px;font-size:12.2px;color:#166534;line-height:1.55;margin-bottom:12px;">
+        <strong>Skema Komisi (Cair Rutin Tiap Tanggal 5):</strong><br>
+        • 1 Bulan (Rp19.000) → Komisi <strong>Rp5.000</strong><br>
+        • 3 Bulan (Rp49.000) → Komisi <strong>Rp15.000</strong><br>
+        • 6 Bulan (Rp89.000) → Komisi <strong>Rp25.000</strong><br>
+        • 12 Bulan (Rp149.000) → Komisi <strong>Rp40.000</strong><br>
+        <em>*Berlaku juga otomatis saat siswa memperpanjang langganan!</em>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="affName">Nama Lengkap</label>
+        <input type="text" id="affName" class="lic-input" style="text-align:left;text-transform:none;font-family:inherit;font-size:14px;padding:10px 12px;" placeholder="Contoh: Ibu Ani Suryani" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="affWa">Nomor WhatsApp Aktif</label>
+        <input type="text" id="affWa" class="lic-input" style="text-align:left;text-transform:none;font-family:inherit;font-size:14px;padding:10px 12px;" placeholder="Contoh: 081234567890" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="affBankName">Nama Bank / Aplikasi Keuangan</label>
+        <select id="affBankName" class="lic-input" style="text-align:left;text-transform:none;font-family:inherit;font-size:14px;padding:10px 12px;background:#fff;">
+          <option value="">-- Pilih Bank / E-Wallet --</option>
+          <option value="BRI">Bank BRI</option>
+          <option value="BCA">Bank BCA</option>
+          <option value="Mandiri">Bank Mandiri</option>
+          <option value="BNI">Bank BNI</option>
+          <option value="BSI">Bank BSI</option>
+          <option value="Bank Jatim">Bank Jatim</option>
+          <option value="SeaBank">SeaBank</option>
+          <option value="Bank Jago">Bank Jago</option>
+          <option value="DANA">DANA</option>
+          <option value="OVO">OVO</option>
+          <option value="GoPay">GoPay</option>
+          <option value="ShopeePay">ShopeePay</option>
+          <option value="LinkAja">LinkAja</option>
+          <option value="LAINNYA">Lainnya (Ketik Manual)</option>
+        </select>
+        <input type="text" id="affBankOther" class="lic-input" style="display:none;margin-top:7px;text-align:left;text-transform:none;font-family:inherit;font-size:14px;padding:10px 12px;" placeholder="Ketik Nama Bank / E-Wallet Lainnya" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="affBank">Nomor Rekening / Nomor E-Wallet</label>
+        <input type="text" id="affBank" class="lic-input" style="text-align:left;text-transform:none;font-family:inherit;font-size:14px;padding:10px 12px;" placeholder="Contoh: 1234567890 / 081234567890" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="affCode">Kode Referral yang Diinginkan (Tanpa Spasi)</label>
+        <input type="text" id="affCode" class="lic-input" style="font-size:14.5px;padding:10px 12px;" placeholder="Contoh: BUANI" autocomplete="off" autocapitalize="characters" />
+      </div>
+
+      <div id="affFormStatus" style="display:none;border-radius:10px;padding:9px 11px;font-size:12px;font-weight:700;margin-bottom:10px;"></div>
+
+      <button type="button" class="btn btn-success" id="btnSubmitAffiliate">Daftar Jadi Afiliator 🚀</button>
+    </div>
+  </div>
+
+  <!-- MODAL PENGINGAT BELAJAR HARIAN & PENGATURAN NATIVE -->
+  <div class="modal-backdrop" id="reminderModal">
+    <div class="modal-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong style="font-size:16px;color:#115e59;">⏰ Pengingat Belajar Harian (Offline)</strong>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseReminder">Tutup ✕</button>
+      </div>
+
+      <div class="switch-row">
+        <div>
+          <div style="font-weight:800;font-size:13.8px;">Aktifkan Pengingat Harian</div>
+          <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Berbunyi setiap hari tanpa butuh internet / server</div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="remEnableToggle" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="remTimeInput">Jam Latihan Setiap Hari</label>
+        <input type="time" id="remTimeInput" class="time-input-box" value="19:00" />
+        <div class="chip-group" id="remPresetChips" style="margin-top:8px;">
+          <button type="button" class="chip" data-time="16:00">16:00 Sore</button>
+          <button type="button" class="chip" data-time="18:30">18:30</button>
+          <button type="button" class="chip" data-time="19:00">19:00</button>
+          <button type="button" class="chip" data-time="19:30">19:30</button>
+          <button type="button" class="chip" data-time="20:00">20:00</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="remMessageInput">Pesan Pengingat</label>
+        <input type="text" id="remMessageInput" class="lic-input" style="text-align:left;text-transform:none;font-family:inherit;font-size:13.5px;padding:10px 12px;" placeholder="Yuk latihan 10 soal TKA Bahasa Indonesia hari ini!" />
+      </div>
+
+      <div id="remExactWarn" style="display:none;background:#fef3c7;border:1px solid #fcd34d;border-radius:11px;padding:9px 11px;margin-bottom:11px;font-size:12px;color:#92400e;">
+        <div><strong>⚠️ Alarm Belum Tepat Menit:</strong> Penghemat baterai HP bisa menunda pengingat beberapa menit.</div>
+        <button type="button" class="btn btn-warning btn-sm" id="btnAllowExactAlarm" style="margin-top:7px;">Izinkan Alarm Tepat Waktu ⚙️</button>
+      </div>
+
+      <div class="switch-row" style="margin-bottom:13px;">
+        <div>
+          <div style="font-weight:800;font-size:13.5px;">📳 Efek Sentuhan &amp; Suara Klik</div>
+          <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Getar halus &amp; suara klik native saat menekan tombol</div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="hapticEnableToggle" checked />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div id="remStatusInfo" style="display:none;border-radius:10px;padding:9px 11px;font-size:12px;font-weight:700;margin-bottom:10px;"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" class="btn btn-primary" id="btnSaveReminder">Simpan Pengingat ✓</button>
+        <button type="button" class="btn btn-outline" id="btnTestReminder">Tes Notifikasi 🔔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI KELUAR LATIHAN (NON-BLOCKING UNTUK TOMBOL BACK ANDROID) -->
+  <div class="modal-backdrop" id="exitQuizModal" style="align-items:center;padding:18px;z-index:120;">
+    <div class="modal-sheet" style="border-radius:22px;max-width:400px;padding:22px 18px;text-align:center;">
+      <div style="font-size:38px;margin-bottom:6px;">⏸️</div>
+      <h3 id="exitQuizTitle" style="margin:0 0 8px;font-size:18px;font-weight:800;color:var(--text);">Keluar dari Latihan?</h3>
+      <p id="exitQuizDesc" style="margin:0 0 18px;font-size:13.2px;line-height:1.55;color:var(--text-muted);">Progres sesi ini tidak akan disimpan jika kamu keluar sekarang.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
+        <button type="button" class="btn btn-primary" id="btnCancelExitQuiz">Lanjut Latihan</button>
+        <button type="button" class="btn btn-outline" id="btnConfirmExitQuiz" style="color:var(--danger);border-color:#fecaca;background:#fef2f2;">Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI KELUAR APLIKASI (SAAT TEKAN BACK DI BERANDA) -->
+  <div class="modal-backdrop" id="exitAppModal" style="align-items:center;padding:18px;z-index:10020;">
+    <div class="modal-sheet" style="border-radius:22px;max-width:400px;padding:22px 18px;text-align:center;">
+      <div style="font-size:38px;margin-bottom:6px;">👋</div>
+      <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;color:var(--text);">Keluar dari BahasaMaster 6 SD?</h3>
+      <p style="margin:0 0 18px;font-size:13.2px;line-height:1.55;color:var(--text-muted);">Aplikasi akan ditutup sepenuhnya. Pembaruan aplikasi (jika tersedia) akan diterapkan saat dibuka kembali.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
+        <button type="button" class="btn btn-outline" id="btnCancelExitApp">Batal</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmExitApp" style="background:var(--danger);">Keluar Aplikasi</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-toast" id="appToast"></div>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-btn active" data-target="view-home"><span class="nav-ico">🏠</span><span>Beranda</span></button>
+    <button class="nav-btn" data-target="view-setup" data-locked-nav="true"><span class="nav-ico">📝</span><span>Latihan</span></button>
+    <button class="nav-btn" data-target="view-materi" data-locked-nav="true"><span class="nav-ico">📖</span><span>Materi/Trik</span></button>
+    <button class="nav-btn" data-target="view-eval" data-locked-nav="true"><span class="nav-ico">📕</span><span>Evaluasi</span></button>
+  </nav>
+
+  <script src="materi.js"></script>
+  <script src="visuals.js"></script>
+  <script src="bank_soal.js"></script>
+  <script src="generator.js"></script>
+  <script src="native_bridge.js"></script>
+  <script src="license.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
