@@ -1,1 +1,65 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PyWebView & PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          pip install pywebview pyinstaller
+
+      - name: Build aplikasi (mode folder untuk installer)
+        shell: pwsh
+        run: |
+          if (Test-Path "icon.ico") {
+            Write-Host "Ikon ditemukan: icon.ico"
+            pyinstaller --onedir --noconsole --icon=icon.ico --add-data "www;www" --name "BahasaMaster_6_SD" main.py
+          } else {
+            Write-Host "icon.ico tidak ditemukan, melanjutkan build dengan ikon bawaan"
+            pyinstaller --onedir --noconsole --add-data "www;www" --name "BahasaMaster_6_SD" main.py
+          }
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") -and -not (Test-Path "C:\Program Files\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Build Installer Setup (.exe)
+        shell: pwsh
+        run: |
+          $iscc = @(
+            "C:\Program Files (x86)\Inno Setup 6\ISCC.exe",
+            "C:\Program Files\Inno Setup 6\ISCC.exe"
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+
+          if (-not $iscc) {
+            $iscc = (Get-Command iscc -ErrorAction Stop).Source
+          }
+
+          if (Test-Path "icon.ico") {
+            & $iscc /DHasIcon installer.iss
+          } else {
+            & $iscc installer.iss
+          }
+
+      - name: Upload hasil Installer (.exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: BahasaMaster_6_SD_Setup_Windows
+          path: installer_output/BahasaMaster_6_SD_Setup.exe
 
